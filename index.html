@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium interactive follow button UI with follower counter and notification bell.">
+<title>Follow Button UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>FOLLOW BUTTON UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="demo-section">
+    <h2>BASIC FOLLOW BUTTON UI</h2>
+    <article class="basic-card">
+      <img class="avatar" src="images/alex-morgan.jpg" alt="Alex Morgan profile portrait">
+      <div class="profile-info"><h3>Alex Morgan</h3><p><span class="basic-count">1,245</span> followers</p></div>
+      <button class="basic-btn" id="basicFollow" type="button" aria-pressed="false">Follow</button>
+    </article>
+  </section>
+
+  <section class="demo-section premium-section">
+    <h2>PREMIUM FOLLOW BUTTON UI</h2>
+    <article class="premium-card" id="premiumCard">
+      <div class="avatar-wrap"><img class="avatar premium-avatar" src="images/alex-morgan.jpg" alt="Alex Morgan profile portrait"></div>
+      <div class="profile-info"><h3>Alex Morgan</h3><p><span class="premium-count" id="followerCount">1,245</span> followers</p></div>
+      <div class="premium-actions">
+        <button class="premium-btn" id="followBtn" type="button" aria-pressed="false">Follow</button>
+        <button class="bell-btn" id="bellBtn" type="button" aria-label="Notifications" aria-pressed="false"><span class="bell-icon" aria-hidden="true">♧</span><span class="bell-dot"></span></button>
+      </div>
+      <div class="success-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </article>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="inspiration">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript source previews">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;div class="card premium-card" id="premiumCard"&gt;
+  &lt;div class="avatar-wrap"&gt;
+    &lt;div class="avatar"&gt;&lt;/div&gt;
+    &lt;img src="profile.jpg" alt="Profile"&gt;
+  &lt;/div&gt;
+  &lt;div class="profile-info"&gt;
+    &lt;h3&gt;Alex Morgan&lt;/h3&gt;
+    &lt;p&gt;&lt;span class="count" id="count"&gt;
+      1,245&lt;/span&gt; followers
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-actions"&gt;
+    &lt;button class="premium-btn" id="followBtn"&gt;
+      Follow
+    &lt;/button&gt;
+    &lt;button class="bell-btn" id="bellBtn"
+      aria-label="Notifications"&gt;♧&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.premium-card { background: #e9e6ff; }
+.premium-card .avatar {
+  -webkit-mask: radial-gradient(circle,
+    transparent 58%, #000 59%);
+  mask: radial-gradient(circle,
+    transparent 58%, #000 59%);
+}
+.premium-btn {
+  background: #e0e5ec;
+  color: #6d28d9;
+  box-shadow: 4px 4px 16px rgba(157,151,182,.639),
+    inset 4px 4px 10px #fff,
+    inset -4px -4px 5px rgba(146,137,185,.62);
+}
+.premium-btn.active, .premium-btn.following {
+  box-shadow: inset 5px 5px 10px #b8bcc4,
+    inset -5px -5px 10px #fff;
+}
+.bell-btn.show { animation: bell-pop .65s cubic-bezier(.2,1.5,.5,1) forwards; }</code></pre></article>
+    <article class="code-panel js-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header><pre><code>followBtn.addEventListener("click", () =&gt; {
+  following = !following;
+  followBtn.classList.toggle("following", following);
+  bellBtn.classList.toggle("show", following);
+  count.textContent = following ? "1,246" : "1,245";
+});</code></pre></article>
+  </section>
+  <footer>HTML | CSS | JS · INTERACTIVE FOLLOW COMPONENT</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
